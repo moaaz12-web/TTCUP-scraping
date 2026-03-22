@@ -1,0 +1,109 @@
+digraph TTCupSchema {
+  graph [
+    rankdir=LR,
+    pad="0.3",
+    nodesep="0.6",
+    ranksep="1.0",
+    bgcolor="white",
+    fontname="Helvetica"
+  ];
+
+  node [
+    shape=plain,
+    fontname="Helvetica"
+  ];
+
+  edge [
+    color="#4B5563",
+    penwidth=1.2,
+    arrowsize=0.8,
+    fontname="Helvetica",
+    fontsize=10
+  ];
+
+  players [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="#0F172A" align="left"><font color="white"><b>players</b></font></td></tr>
+        <tr><td port="id" align="left"><b>id</b> UUID PK</td></tr>
+        <tr><td align="left">name TEXT NOT NULL</td></tr>
+        <tr><td align="left">profile_url TEXT UNIQUE</td></tr>
+        <tr><td align="left">nationality TEXT</td></tr>
+        <tr><td align="left">created_at TIMESTAMPTZ</td></tr>
+        <tr><td align="left">updated_at TIMESTAMPTZ</td></tr>
+        <tr><td align="left">deleted_at TIMESTAMPTZ</td></tr>
+      </table>
+    >
+  ];
+
+  leagues [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="#0F172A" align="left"><font color="white"><b>leagues</b></font></td></tr>
+        <tr><td port="id" align="left"><b>id</b> UUID PK</td></tr>
+        <tr><td align="left">name TEXT UNIQUE</td></tr>
+        <tr><td align="left">website TEXT</td></tr>
+        <tr><td align="left">created_at TIMESTAMPTZ</td></tr>
+      </table>
+    >
+  ];
+
+  matches [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="#1D4ED8" align="left"><font color="white"><b>matches</b></font></td></tr>
+        <tr><td port="id" align="left"><b>id</b> UUID PK</td></tr>
+        <tr><td port="league_id" align="left">league_id UUID FK</td></tr>
+        <tr><td port="player1_id" align="left">player1_id UUID FK</td></tr>
+        <tr><td port="player2_id" align="left">player2_id UUID FK</td></tr>
+        <tr><td port="winner_id" align="left">winner_id UUID FK</td></tr>
+        <tr><td align="left">match_date DATE</td></tr>
+        <tr><td align="left">video_url TEXT</td></tr>
+        <tr><td align="left">source_url TEXT UNIQUE</td></tr>
+        <tr><td align="left">scraped_at TIMESTAMPTZ</td></tr>
+        <tr><td align="left">created_at TIMESTAMPTZ</td></tr>
+        <tr><td align="left">deleted_at TIMESTAMPTZ</td></tr>
+      </table>
+    >
+  ];
+
+  sets [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="#1D4ED8" align="left"><font color="white"><b>sets</b></font></td></tr>
+        <tr><td port="id" align="left"><b>id</b> UUID PK</td></tr>
+        <tr><td port="match_id" align="left">match_id UUID FK</td></tr>
+        <tr><td align="left">set_number SMALLINT UNIQUE PER MATCH</td></tr>
+        <tr><td align="left">score_p1 SMALLINT DEFAULT 0</td></tr>
+        <tr><td align="left">score_p2 SMALLINT DEFAULT 0</td></tr>
+        <tr><td align="left">created_at TIMESTAMPTZ</td></tr>
+        <tr><td align="left">CHECK set_number BETWEEN 1 AND 7</td></tr>
+      </table>
+    >
+  ];
+
+  points [
+    label=<
+      <table border="1" cellborder="0" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="#1D4ED8" align="left"><font color="white"><b>points</b></font></td></tr>
+        <tr><td port="id" align="left"><b>id</b> UUID PK</td></tr>
+        <tr><td port="set_id" align="left">set_id UUID FK</td></tr>
+        <tr><td port="winner_id" align="left">winner_id UUID FK</td></tr>
+        <tr><td align="left">point_number SMALLINT UNIQUE PER SET</td></tr>
+        <tr><td align="left">timestamp_ms INTEGER</td></tr>
+        <tr><td align="left">score_p1 SMALLINT NOT NULL</td></tr>
+        <tr><td align="left">score_p2 SMALLINT NOT NULL</td></tr>
+        <tr><td align="left">raw_row JSONB</td></tr>
+        <tr><td align="left">created_at TIMESTAMPTZ</td></tr>
+      </table>
+    >
+  ];
+
+  matches:league_id -> leagues:id [label="many-to-one"];
+  matches:player1_id -> players:id [label="player1"];
+  matches:player2_id -> players:id [label="player2"];
+  matches:winner_id -> players:id [label="winner"];
+  sets:match_id -> matches:id [label="many-to-one, cascade"];
+  points:set_id -> sets:id [label="many-to-one, cascade"];
+  points:winner_id -> players:id [label="winner"];
+}

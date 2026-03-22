@@ -1,0 +1,73 @@
+{
+  "info": {
+    "_postman_id": "fb9a0d60-2f4e-4f4e-88f5-2d6b7c5a2f1a",
+    "name": "TTCup Backend API",
+    "description": "Postman collection for the currently implemented TTCup backend routes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "pageIdentifier",
+      "value": "ba43cbb52e3c3acc2aaee395464374f375535b31",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Checks API availability and verifies database connectivity.",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TTCup Preview",
+      "item": [
+        {
+          "name": "GET /api/v1/ttcup/videos/{pageIdentifier}/preview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Fetches a TTCup video page and returns parsed structured data as JSON without writing anything to the database.",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ttcup/videos/{{pageIdentifier}}/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ttcup",
+                "videos",
+                "{{pageIdentifier}}",
+                "preview"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
